@@ -628,7 +628,7 @@ function init(D){
         '<div class="img">'+(f[0]?'<img src="'+f[0]+'" alt="'+esc((p.fotosAlt&&p.fotosAlt[isBig&&p.fotos.length>1?1:0])||p.nome)+'" loading="lazy">':"")+(f[1]?'<img src="'+f[1]+'" alt="" loading="lazy">':"")+(p.destaque?'<span class="badge">Mais pedido</span>':"")+'</div>'+
         '<div class="body"><div class="top"><span class="mono">'+p.ref+'</span><span class="mono">'+esc((nichos[p.nicho]||{}).nome||"")+'</span></div>'+
         '<h3>'+esc(p.nome)+'</h3>'+(isBig?'<p class="desc">'+esc(p.resumo||p.descricao)+'</p>':"")+
-        '<div class="spec"><span class="mono">'+esc(preco(p)||p.dimensoes||"Sob medida")+'</span>'+ar+'</div></div></a>';
+        '<div class="spec">'+(preco(p)?'<span class="price"><small>'+(p.precoAPartir?"a partir de":"por")+'</small>'+esc(preco(p).replace(/^a partir de /,""))+'</span>':'<span class="mono">'+esc(p.dimensoes||"Sob medida")+'</span>')+ar+'</div></div></a>';
     }).join("");
   }
   tabs.addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;cur=b.dataset.id;tabs.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()});
