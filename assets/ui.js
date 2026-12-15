@@ -111,6 +111,27 @@
       e.preventDefault(); if (raf) { cancelAnimationFrame(raf); raf = 0; }
       pos = target = clamp(Math.round(target) + k, 0, n - 1); vel = 0; render();
     });
+    /* rodinha do mouse / trackpad em cima da vitrine: gira as peças em vez de rolar a página.
+       A peça acompanha a rodinha; parou de girar, encaixa na mais próxima.
+       Na primeira e na última peça, a rodinha volta a rolar a página (o cliente nunca fica preso). */
+    var wIdle = 0;
+    st.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || drag) return; /* ctrl+rodinha = zoom do navegador */
+      var dx = e.deltaX, dy = e.deltaY, k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+      var dlt = (Math.abs(dx) > Math.abs(dy) ? dx : dy) * k;
+      if (!dlt) return;
+      var base = raf ? target : pos;
+      if ((dlt < 0 && base <= 0.001) || (dlt > 0 && base >= n - 1.001)) return; /* ponta: deixa a página rolar */
+      e.preventDefault(); e.stopPropagation(); /* não chega no Lenis */
+      st.classList.add('touched');
+      var t = clamp(base + clamp(dlt, -240, 240) / 170, 0, n - 1);
+      if (reduce || paused()) { pos = target = t; vel = 0; render(); clearTimeout(wIdle); wIdle = setTimeout(function () { pos = target = Math.round(target); render(); }, 120); return; }
+      settle(t, C_BTN);
+      clearTimeout(wIdle);
+      wIdle = setTimeout(function () { settle(Math.round(target), C_DRAG); }, 140);
+    }, { passive: false });
+    var hint = st.querySelector('.st-hint');
+    if (hint && matchMedia('(hover:hover) and (pointer:fine)').matches) hint.textContent = 'Role ou arraste para girar';
     st.tabIndex = 0;
     addEventListener('resize', function () { measure(); render(); });
     /* abre na 2ª peça: há peças dos dois lados, o que mostra que dá para girar */
