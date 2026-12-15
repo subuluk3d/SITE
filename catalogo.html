@@ -200,7 +200,21 @@ main{padding:22px 0 80px;min-height:60vh;outline:none}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .pin{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px}
 .pin h2{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.025em;line-height:1.1}
-.pin p.d{color:#C3CBC0}
+.pin p.d{color:#C3CBC0;line-height:1.6}
+.pin p.sub{font-size:1.05rem;color:var(--lime);font-weight:600;line-height:1.35;margin-top:-4px}
+.bens{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:#C3CBC0}
+.bens li{position:relative;padding-left:22px;line-height:1.45}
+.bens li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--lime)}
+.bens b{color:var(--ink)}
+.pfaq h3{font-size:1rem;margin-bottom:6px}
+.pfaq details{border-bottom:1px solid var(--line)}
+.pfaq summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:.93rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.pfaq summary::-webkit-details-marker{display:none}
+.pfaq summary::after{content:"+";color:var(--lime);font-weight:400;font-size:1.2rem;line-height:1;transition:rotate .2s cubic-bezier(.23,1,.32,1)}
+.pfaq details[open] summary::after{rotate:45deg}
+.pfaq details p{color:var(--mute);font-size:.88rem;line-height:1.55;padding-bottom:12px}
+.thumbs{flex-wrap:wrap}
+.pbox .pin .acts .btn{flex:1 1 auto;justify-content:center}
 .specs{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.9rem;border-block:1px solid var(--line);padding:14px 0}
 .specs dt{color:var(--mute)}.specs dd{color:var(--ink)}
 .pin .acts{display:flex;gap:10px;flex-wrap:wrap}
@@ -425,14 +439,15 @@ function filter(s){
 }
 
 /* ---------- componentes ---------- */
+function alt(p,i){return(p.fotosAlt&&p.fotosAlt[i])||(i?p.nome+" — foto "+(i+1):p.nome)}
 function card(p,q){
   var f=p.fotos||[],n=byId[p.nicho]||{};
   return '<a class="card" href="'+url({p:p.ref})+'" data-ref="'+E(p.ref)+'">'+
-    '<div class="im">'+(f[0]?'<img src="'+E(f[0])+'" alt="'+E(p.nome)+'" loading="lazy" decoding="async" width="600" height="600">':ic(p.nicho))+(f[1]?'<img src="'+E(f[1])+'" alt="" loading="lazy" decoding="async">':"")+
+    '<div class="im">'+(f[0]?'<img src="'+E(f[0])+'" alt="'+E(alt(p,0))+'" loading="lazy" decoding="async" width="600" height="600">':ic(p.nicho))+(f[1]?'<img src="'+E(f[1])+'" alt="" loading="lazy" decoding="async">':"")+
     '<div class="badges">'+(p.destaque?'<span class="bd">Mais pedido</span>':"")+(p.personalizavel?'<span class="bd o">Personalizável</span>':"")+'</div></div>'+
     '<div class="bo"><h3>'+(q?hl(p.nome,q):E(p.nome))+'</h3><span class="ct">'+E(n.nome||"")+'</span>'+
     (preco(p)?'<span class="pr">'+E(preco(p))+'</span>':"")+
-    '<div class="ft"><span class="mono">'+E(p.ref)+(p.dimensoes?" · "+E(p.dimensoes):"")+'</span><span class="wa" aria-hidden="true"><svg><use href="#i-wa"/></svg></span></div></div></a>';
+    '<div class="ft"><span class="mono">'+E(p.ref)+(p.dimensoes?" · "+E(p.dimensoes):"")+'</span><span class="wa" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></div></div></a>';
 }
 function strip(s){
   var home=!s.n&&!s.d&&!s.f&&!s.q&&!s.pers&&!s.o,area=s.n?grupoDe(byId[s.n]):s.d;
@@ -525,20 +540,24 @@ function openProduct(ref){
   var n=byId[p.nicho]||{},f=p.fotos||[],rel=P.filter(function(x){return x.nicho===p.nicho&&x.ref!==p.ref}).slice(0,8);
   var msg="Olá! Vi no catálogo a peça "+p.nome+" ("+p.ref+") e quero um orçamento.";
   pm.innerHTML='<div class="pbox"><button class="ib x" type="button" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>'+
-    '<div class="gal"><div class="main">'+(f[0]?'<img id="pmImg" src="'+E(f[0])+'" alt="'+E(p.nome)+'">':"")+'</div>'+
-    (f.length>1?'<div class="thumbs">'+f.map(function(src,i){return'<button type="button" data-img="'+E(src)+'" aria-label="Foto '+(i+1)+'" aria-current="'+(i===0)+'"><img src="'+E(src)+'" alt=""></button>'}).join("")+'</div>':"")+'</div>'+
-    '<div class="pin"><nav class="crumb" aria-label="Categoria">'+(gById[grupoDe(n)]&&n.id?'<a href="'+url({d:grupoDe(n)})+'">'+E(gById[grupoDe(n)].nome)+'</a><span aria-hidden="true">/</span>':"")+'<a href="'+url({n:p.nicho})+'">'+E(n.nome||"")+'</a>'+(p.sub?'<span aria-hidden="true">/</span><span>'+E(p.sub)+'</span>':"")+'</nav>'+
+    '<div class="gal"><div class="main">'+(f[0]?'<img id="pmImg" src="'+E(f[0])+'" alt="'+E(alt(p,0))+'">':"")+'</div>'+
+    (f.length>1?'<div class="thumbs">'+f.map(function(src,i){return'<button type="button" data-img="'+E(src)+'" data-alt="'+E(alt(p,i))+'" aria-label="Foto '+(i+1)+': '+E(alt(p,i))+'" aria-current="'+(i===0)+'"><img src="'+E(src)+'" alt="" loading="lazy"></button>'}).join("")+'</div>':"")+'</div>'+
+    '<div class="pin"><nav class="crumb" aria-label="Categoria">'+(function(){var g=gById[grupoDe(n)],same=g&&g.nome===n.nome;return(g&&n.id?'<a href="'+url({d:grupoDe(n)})+'">'+E(g.nome)+'</a>'+(same?"":'<span aria-hidden="true">/</span>'):"")+(same?"":'<a href="'+url({n:p.nicho})+'">'+E(n.nome||"")+'</a>')})()+(p.sub?'<span aria-hidden="true">/</span><span>'+E(p.sub)+'</span>':"")+'</nav>'+
     '<h2 id="pm-t">'+E(p.nome)+'</h2><div class="badges" style="position:static">'+(p.destaque?'<span class="bd">Mais pedido</span>':"")+(p.personalizavel?'<span class="bd o">Personalizável</span>':"")+'</div>'+
-    '<p class="d">'+E(p.descricao)+'</p>'+
-    '<dl class="specs"><dt>Código</dt><dd>'+E(p.ref)+'</dd>'+(preco(p)?'<dt>Preço</dt><dd><strong>'+E(preco(p))+'</strong></dd>':"")+(p.dimensoes?'<dt>Medidas</dt><dd>'+E(p.dimensoes)+'</dd>':"")+((p.cores||[]).length?'<dt>Cores</dt><dd>'+E(p.cores.join(", "))+'</dd>':"")+'<dt>Personalização</dt><dd>'+(p.personalizavel?"Sim: nome, texto, logo ou cores":"Modelo padrão")+'</dd></dl>'+
+    (p.subtitulo?'<p class="sub">'+E(p.subtitulo)+'</p>':"")+
+    String(p.descricao||"").split(/\n\s*\n/).filter(Boolean).map(function(t){return'<p class="d">'+E(t.trim())+'</p>'}).join("")+
+    ((p.beneficios||[]).length?'<ul class="bens">'+p.beneficios.map(function(b){return'<li><b>'+E(b[0])+'</b>'+(b[1]?' — '+E(b[1]):"")+'</li>'}).join("")+'</ul>':"")+
+    '<dl class="specs"><dt>Código</dt><dd>'+E(p.ref)+'</dd>'+((p.specs||[]).map(function(x){return'<dt>'+E(x[0])+'</dt><dd>'+E(x[1])+'</dd>'}).join(""))+(preco(p)?'<dt>Preço</dt><dd><strong>'+E(preco(p))+'</strong></dd>':"")+(p.dimensoes&&!(p.specs||[]).length?'<dt>Medidas</dt><dd>'+E(p.dimensoes)+'</dd>':"")+((p.cores||[]).length&&!(p.specs||[]).length?'<dt>Cores</dt><dd>'+E(p.cores.join(", "))+'</dd>':"")+'<dt>Personalização</dt><dd>'+(p.personalizavel?"Sim: nome, texto, logo ou cores":"Modelo padrão")+'</dd></dl>'+
     '<div class="acts"><button class="btn" type="button" data-cart-add="'+E(JSON.stringify({ref:p.ref,nome:p.nome,preco:Number(p.preco)>0?Number(p.preco):null,aPartir:!!p.precoAPartir,img:f[0]||""}))+'"><svg class="i" style="width:18px;height:18px"><use href="#i-plus"/></svg>Adicionar ao pedido</button><button class="btn gh" type="button" id="copy"><svg class="i" style="width:16px;height:16px"><use href="#i-link"/></svg><span>Copiar link</span></button></div>'+
+    ((p.faq||[]).length?'<div class="pfaq"><h3>Perguntas frequentes</h3>'+p.faq.map(function(x){return'<details><summary>'+E(x[0])+'</summary><p>'+E(x[1])+'</p></details>'}).join("")+'</div>':"")+
     '<p class="note">Cores e acabamento podem variar na peça real. '+(preco(p)?"Personalizações e frete podem alterar o valor; o prazo vem no orçamento.":"Preço e prazo vêm no orçamento.")+'</p></div>'+
     (rel.length?'<div class="rel"><div class="sh"><h2 style="font-size:1.1rem">Mais em '+E(n.nome||"")+'</h2></div><div class="row">'+rel.map(function(x){return card(x)}).join("")+'</div></div>':"")+'</div>';
   if(pm.hidden)lastFocus=document.activeElement;
   pm.hidden=false;document.documentElement.classList.add("ck-lock");$(".pbox",pm).scrollTop=0;
   $("[data-close]",pm).focus();
-  document.title=p.nome+" | Subuluk 3D";
-  $$("[data-img]",pm).forEach(function(b){b.onclick=function(){$("#pmImg").src=b.getAttribute("data-img");$$("[data-img]",pm).forEach(function(x){x.setAttribute("aria-current",x===b)})}});
+  document.title=(p.seo&&p.seo.titulo)||p.nome+" | Subuluk 3D";
+  var md=document.querySelector('meta[name="description"]');if(md){if(!md.dataset.orig)md.dataset.orig=md.content;md.content=(p.seo&&p.seo.descricao)||p.resumo||md.dataset.orig}
+  $$("[data-img]",pm).forEach(function(b){b.onclick=function(){var im=$("#pmImg");im.src=b.getAttribute("data-img");im.alt=b.getAttribute("data-alt")||p.nome;$$("[data-img]",pm).forEach(function(x){x.setAttribute("aria-current",x===b)})}});
   $("#copy").onclick=function(){var l=location.href,sp=$("span",this);(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){sp.textContent="Link copiado"},function(){prompt("Copie o link:",l)})};
   track("view_item",{items:[{item_id:p.ref,item_name:p.nome,item_category:n.nome}]});
 }

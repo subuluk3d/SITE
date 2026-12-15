@@ -460,6 +460,7 @@ ol.steps{margin:8px 0 0 20px;color:var(--mute);font-size:.9rem}ol.steps li{margi
     var p = { ref: ref, nome: nome, nicho: ni, sub: $("su").value === "__nova" ? "" : $("su").value, descricao: $("ds").value.trim(), dimensoes: $("di").value.trim(), cores: list($("co").value), fotos: formFotos.slice(), personalizavel: $("pe").checked, destaque: $("de").checked, criado: (old && old.criado) || new Date().toISOString().slice(0, 10) };
     if (v > 0) { p.preco = Math.round(v * 100) / 100; if ($("pa").checked) p.precoAPartir = true; }
     var tb = getTambem().filter(function (x) { return x !== ni; }); if (tb.length) p.tambem = tb;
+    if (old) ["subtitulo", "resumo", "beneficios", "specs", "faq", "fotosAlt", "seo"].forEach(function (k) { if (old[k] != null && p[k] == null) p[k] = old[k]; });
     if (old) { (old.fotos || []).forEach(function (f) { if (p.fotos.indexOf(f) < 0) soltarFoto(f, ed); }); D.produtos[ed] = p; }
     else D.produtos.unshift(p);
     formFotos = []; ed = -1; saveDraft(); clearForm(); drawList();
