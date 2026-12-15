@@ -22,7 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/cart.css">
 <script src="assets/site.js"></script>
+<script src="assets/cart.js" defer></script>
 <style>
 :root{--bg:#060706;--bg2:#0B0D0B;--panel:#111411;--panel2:#171B17;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
 --ink:#EEF2EC;--mute:#97A094;--lime:#B8FF3C;--on-lime:#081006;--green:#4CD62B;--r:16px;
@@ -104,7 +106,7 @@ main{padding:22px 0 80px;min-height:60vh;outline:none}
 
 /* banners */
 .hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.slides{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.slides{display:flex;transition:transform .6s cubic-bezier(.23,1,.32,1)}
 .slide{flex:0 0 100%;display:grid;grid-template-columns:1.1fr .9fr;min-height:clamp(260px,30vw,360px);position:relative}
 .slide .tx{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:1}
 .slide h2{font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1;letter-spacing:-.035em;font-weight:700}
@@ -241,7 +243,16 @@ footer button{color:inherit;font-size:inherit}
   html{scroll-padding-top:190px}
 }
 @media(max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}.arr.side{display:none}.card .ft .mono{font-size:.62rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.strip{scroll-behavior:auto}}
+/* motion: barra de progresso de leitura e entrada em cascata dos blocos (sem conflito com o hover, que usa transform) */
+.top .pbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.top .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green,#4CD62B),var(--lime));transform-origin:left;transform:scaleX(var(--p,0));box-shadow:0 0 12px rgba(184,255,60,.55)}
+.mo .ent{opacity:0}
+.mo .ent.on{animation:ent .6s cubic-bezier(.23,1,.32,1) both;animation-delay:var(--d,0ms)}
+@keyframes ent{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+/* resposta ao toque */
+.btn:active,.chip:active,.ib:active{scale:.97}.tile:active,.card:active{scale:.985}
+.paused .ent{opacity:1!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.strip{scroll-behavior:auto}.mo .ent{opacity:1}}
 </style>
 </head>
 <body>
@@ -253,6 +264,7 @@ footer button{color:inherit;font-size:inherit}
 <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
 <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></g></symbol>
 <symbol id="c-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 11 12 4l9 7v9h-6v-6H9v6H3Z"/></symbol>
 <symbol id="c-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
@@ -305,7 +317,7 @@ footer button{color:inherit;font-size:inherit}
 <symbol id="c-dumbbell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 12h8M5 8v8M8 6v12M16 6v12M19 8v8M3 12h2M19 12h2"/></g></symbol>
 </svg>
 
-<header class="top">
+<header class="top"><div class="pbar" aria-hidden="true"><i></i></div>
   <div class="wrap bar">
     <button class="ib" type="button" id="openDrawer" aria-label="Abrir menu de categorias" aria-controls="drawer" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
     <a class="brand" href="index.html" aria-label="Subuluk 3D, página inicial"><img src="logo.png" alt="" width="30" height="30">SUBULUK<b>3D</b></a>
@@ -319,7 +331,7 @@ footer button{color:inherit;font-size:inherit}
       </form>
       <div class="sugg" id="sugg" role="listbox" aria-label="Sugestões" hidden></div>
     </div>
-    <a class="cta" href="#" data-wa aria-label="Pedir orçamento pelo WhatsApp"><svg class="i" aria-hidden="true" style="width:18px;height:18px"><use href="#i-wa"/></svg><span class="t">Pedir orçamento</span></a>
+    <span data-cart-slot></span>
   </div>
   <nav class="cats" aria-label="Categorias">
     <div class="wrap">
@@ -442,16 +454,16 @@ function viewHome(){
   var dest=P.filter(function(p){return p.destaque}),novos=P.slice().sort(function(a,b){return(b.criado||"").localeCompare(a.criado||"")}).slice(0,12);
   var sl=[
     /* 4º item: ícone do destaque (sem fotos por enquanto) */
-    ["s1","Avaliações no Google <em>com um toque.</em>","Placas e displays NFC para o balcão: o cliente encosta o celular e avalia sua empresa.","c-nfc",url({n:"comercio-empresas"}),"Ver placas NFC"],
-    ["s2","Brindes com <em>a sua marca.</em>","Chaveiros, letreiros e lembranças com logotipo, para eventos, campanhas e clientes.","c-gift",url({n:"brindes-corporativos"}),"Ver brindes"],
-    ["s3","Feito no <em>Litoral Norte.</em>","Ímãs, chaveiros das cidades e miniaturas para lojas de souvenir e para quem ama a região.","c-wave",url({n:"turismo-regional"}),"Ver Litoral Norte"]];
+    ["s1","Seu escritório <em>organizado.</em>","Organizadores, suportes e porta-objetos para a mesa de trabalho e o home office.","c-desk",url({d:"escritorio"}),"Ver escritório"],
+    ["s2","Peça sob <em>medida.</em>","Não achou o que precisa? Mande a ideia, as medidas ou uma foto e a gente faz o orçamento.","c-pen","index.html#contato","Descrever minha peça"],
+    ["s3","Feito no <em>Litoral Norte.</em>","Impresso em Caraguatatuba, com entrega ou retirada na região.","c-wave",wa(),"Falar no WhatsApp"]];
   main.innerHTML=
     '<h1 class="sr">Catálogo Subuluk 3D</h1>'+
     '<section class="hero" aria-roledescription="carrossel" aria-label="Destaques"><div class="slides" id="slides">'+
     sl.map(function(s,i){return'<div class="slide '+s[0]+'" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' de '+sl.length+'"'+(i?' aria-hidden="true"':"")+'><div class="tx"><span class="mono">// Destaque '+(i+1)+'</span><h2>'+s[1]+'</h2><p>'+s[2]+'</p><a class="btn" href="'+s[4]+'"'+(i?' tabindex="-1"':"")+'>'+s[5]+' <svg class="i" style="width:16px;height:16px"><use href="#i-r"/></svg></a></div><div class="ph ic"><svg aria-hidden="true"><use href="#'+s[3]+'"/></svg></div></div>'}).join("")+
     '</div><div class="hctl"><div class="dots" id="dots">'+sl.map(function(_,i){return'<button type="button" aria-label="Ir para o destaque '+(i+1)+'" aria-current="'+(i===0)+'"></button>'}).join("")+'</div>'+
     '<button class="arr" type="button" id="hp" aria-label="Destaque anterior"><svg class="i" style="width:16px;height:16px"><use href="#i-l"/></svg></button><button class="arr" type="button" id="hn" aria-label="Próximo destaque"><svg class="i" style="width:16px;height:16px"><use href="#i-r"/></svg></button></div></section>'+
-    '<section class="sec" aria-labelledby="h-cat"><div class="sh"><h2 id="h-cat">Explorar categorias</h2><span class="mono">'+N.length+' categorias</span></div>'+
+    '<section class="sec" aria-labelledby="h-cat"><div class="sh"><h2 id="h-cat">Explorar categorias</h2><span class="mono">'+N.length+(N.length===1?' categoria':' categorias')+'</span></div>'+
     G.map(function(g,i){return'<div class="grp" role="group" aria-labelledby="g-'+i+'"><div class="gh3"><h3 id="g-'+i+'">'+gic(g)+E(g.nome)+'</h3><a href="'+url({d:g.id})+'">Ver tudo <svg class="i" style="width:14px;height:14px"><use href="#i-r"/></svg></a></div><div class="tiles">'+nichosDe(g.id).map(tile).join("")+'</div></div>'}).join("")+'</section>'+
     /* seções de peças só aparecem quando há produtos cadastrados */
     (dest.length?'<section class="sec" aria-labelledby="h-dest"><div class="sh"><h2 id="h-dest">Mais pedidos</h2><a href="'+url({f:"destaque"})+'">Ver todos <svg class="i" style="width:14px;height:14px"><use href="#i-r"/></svg></a></div><div class="row">'+dest.map(function(p){return card(p)}).join("")+'</div></section>':"")+
@@ -519,7 +531,7 @@ function openProduct(ref){
     '<h2 id="pm-t">'+E(p.nome)+'</h2><div class="badges" style="position:static">'+(p.destaque?'<span class="bd">Mais pedido</span>':"")+(p.personalizavel?'<span class="bd o">Personalizável</span>':"")+'</div>'+
     '<p class="d">'+E(p.descricao)+'</p>'+
     '<dl class="specs"><dt>Código</dt><dd>'+E(p.ref)+'</dd>'+(preco(p)?'<dt>Preço</dt><dd><strong>'+E(preco(p))+'</strong></dd>':"")+(p.dimensoes?'<dt>Medidas</dt><dd>'+E(p.dimensoes)+'</dd>':"")+((p.cores||[]).length?'<dt>Cores</dt><dd>'+E(p.cores.join(", "))+'</dd>':"")+'<dt>Personalização</dt><dd>'+(p.personalizavel?"Sim: nome, texto, logo ou cores":"Modelo padrão")+'</dd></dl>'+
-    '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="'+wa(msg)+'"><svg class="i" style="width:18px;height:18px"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a><button class="btn gh" type="button" id="copy"><svg class="i" style="width:16px;height:16px"><use href="#i-link"/></svg><span>Copiar link</span></button></div>'+
+    '<div class="acts"><button class="btn" type="button" data-cart-add="'+E(JSON.stringify({ref:p.ref,nome:p.nome,preco:Number(p.preco)>0?Number(p.preco):null,aPartir:!!p.precoAPartir,img:f[0]||""}))+'"><svg class="i" style="width:18px;height:18px"><use href="#i-plus"/></svg>Adicionar ao pedido</button><button class="btn gh" type="button" id="copy"><svg class="i" style="width:16px;height:16px"><use href="#i-link"/></svg><span>Copiar link</span></button></div>'+
     '<p class="note">Cores e acabamento podem variar na peça real. '+(preco(p)?"Personalizações e frete podem alterar o valor; o prazo vem no orçamento.":"Preço e prazo vêm no orçamento.")+'</p></div>'+
     (rel.length?'<div class="rel"><div class="sh"><h2 style="font-size:1.1rem">Mais em '+E(n.nome||"")+'</h2></div><div class="row">'+rel.map(function(x){return card(x)}).join("")+'</div></div>':"")+'</div>';
   if(pm.hidden)lastFocus=document.activeElement;
@@ -593,12 +605,17 @@ ob.onclick=openDrawer;$("#closeDrawer").onclick=function(){closeDrawer()};scrim.
 dr.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();if(e.key==="Tab"){var f=$$("a,button",dr),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 
 /* ---------- render ---------- */
+/* entrada em cascata: cada bloco/card novo aparece quando entra na tela */
+var MO=!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window,entIO=MO&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");entIO.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"});
+if(MO)document.documentElement.classList.add("mo");
+function enter(){if(!MO)return;var k=0,last=null;$$(".tiles > *, .grid > *",main).forEach(function(el){if(el.classList.contains("ent"))return;var par=el.parentNode;if(par!==last){k=0;last=par}el.style.setProperty("--d",Math.round(240*Math.sqrt(Math.min(k++,10)/10))+"ms");el.classList.add("ent");entIO.observe(el)})}
+(function(){var b=document.querySelector(".top .pbar");function u(){var m=Math.max(1,document.documentElement.scrollHeight-innerHeight);b.style.setProperty("--p",Math.min(1,scrollY/m).toFixed(4))}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();
 function render(){
   if(!D)return;var s=getS();
   q.value=s.q;$("#clr").hidden=!s.q;
   strip(s);
   var key=JSON.stringify([s.q,s.d,s.n,s.s,s.f,s.o,s.pers]);
-  if(main.dataset.key!==key){main.dataset.key=key;(s.q||s.d||s.n||s.f||s.o||s.pers)?viewList(s):viewHome()}
+  if(main.dataset.key!==key){main.dataset.key=key;(s.q||s.d||s.n||s.f||s.o||s.pers)?viewList(s):viewHome();enter()}
   if(s.p)openProduct(s.p);else{closeProduct();var n=byId[s.n],g=!s.n&&gById[s.d];document.title=n?n.nome+" | Catálogo Subuluk 3D":g?g.nome+" | Catálogo Subuluk 3D":s.q?"Busca: "+s.q+" | Subuluk 3D":"Catálogo de Impressão 3D | Subuluk 3D"}
 }
 $$("[data-wa]").forEach(function(a){a.href=wa();a.target="_blank";a.rel="noopener"});

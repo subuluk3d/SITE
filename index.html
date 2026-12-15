@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Impressão 3D em Caraguatatuba | Subuluk 3D</title>
 <meta name="description" content="Impressão 3D sob medida em Caraguatatuba e Litoral Norte: placas NFC de avaliação Google, chaveiros personalizados, brindes, organizadores e peças para empresas. Orçamento pelo WhatsApp.">
 <link rel="canonical" href="https://subuluk3d.github.io/SITE/">
@@ -28,6 +28,8 @@
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/fx.css">
+<link rel="stylesheet" href="assets/cart.css">
 <script src="assets/site.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -43,6 +45,7 @@
   --bg:#060706;--bg2:#0B0D0B;--panel:#0F120F;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
   --ink:#EEF2EC;--mute:#8E978C;--green:#4CD62B;--lime:#B8FF3C;--on-lime:#081006;
   --max:1240px;--r:18px;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
   --display:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,13 +70,13 @@ header.solid{background:rgba(6,7,6,.78);backdrop-filter:blur(14px);-webkit-backd
 .links a{position:relative;padding:6px 0}
 .links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .links a:hover{color:#fff}.links a:hover::after{transform:none}
-.pill{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 6px 6px 22px;border-radius:999px;background:var(--lime);color:var(--on-lime);font-weight:700;font-size:.95rem;transition:box-shadow .25s,transform .25s}
-.pill .ar{width:36px;height:36px;border-radius:50%;background:var(--on-lime);color:var(--lime);display:grid;place-items:center;transition:transform .25s}
+.pill{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 6px 6px 22px;border-radius:999px;background:var(--lime);color:var(--on-lime);font-weight:700;font-size:.95rem;transition:box-shadow .2s ease,scale .16s var(--ease-out)}
+.pill .ar{width:36px;height:36px;border-radius:50%;background:var(--on-lime);color:var(--lime);display:grid;place-items:center;transition:transform .2s var(--ease-out)}
 .pill .ar svg{width:16px;height:16px}
 .pill:hover{box-shadow:0 0 0 6px rgba(184,255,60,.14),0 10px 40px rgba(184,255,60,.25)}
 .pill:hover .ar{transform:rotate(-45deg)}
 .pill.sm{min-height:42px;font-size:.86rem;padding-left:18px}.pill.sm .ar{width:30px;height:30px}
-.ghost{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);font-weight:500;transition:border-color .2s,background .2s}
+.ghost{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);font-weight:500;transition:border-color .2s ease,background .2s ease,scale .16s var(--ease-out)}
 .ghost:hover{border-color:var(--lime);background:rgba(184,255,60,.06)}
 
 /* hero */
@@ -90,7 +93,7 @@ header.solid{background:rgba(6,7,6,.78);backdrop-filter:blur(14px);-webkit-backd
 @keyframes bl{50%{opacity:.25}}
 .hc{text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
 .shots{display:flex;gap:14px;justify-content:center;perspective:900px}
-.shot{width:clamp(96px,12vw,168px);aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#111;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shot{width:clamp(96px,12vw,168px);aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#111;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:transform .5s var(--ease-out)}
 .shot img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
 .shot:nth-child(1){transform:rotateY(14deg) translateY(10px)}.shot:nth-child(3){transform:rotateY(-14deg) translateY(10px)}
 .shots:hover .shot{transform:none}
@@ -117,7 +120,7 @@ section{padding:110px 0;position:relative}
 .sh p{color:var(--mute);max-width:440px;justify-self:end}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
 .stat{padding:30px 26px;border-right:1px solid var(--line)}.stat:last-child{border:0}
 .stat strong{display:block;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1;margin:14px 0 8px}
 .stat strong small{font-size:.45em;color:var(--lime);margin-left:4px}
@@ -129,17 +132,13 @@ section{padding:110px 0;position:relative}
 .tab:hover{border-color:var(--lime);color:#fff}
 .tab[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
 .tab small{opacity:.6;margin-left:6px}
-.deps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.deps[hidden]{display:none}
-.deps a{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line2);font-size:.88rem;color:#C2CAC0;transition:border-color .2s,color .2s}
-.deps a:hover{border-color:var(--lime);color:var(--lime)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;transition:border-color .25s,transform .35s var(--ease-out)}
 .card:hover{border-color:rgba(184,255,60,.5);transform:translateY(-4px)}
 .card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(184,255,60,.12),transparent 40%);opacity:0;transition:opacity .3s}
 .card:hover::before{opacity:1}
 .card .img{position:relative;aspect-ratio:1;margin:8px;border-radius:12px;overflow:hidden;background:#1a1d1a}
-.card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .6s var(--ease-out)}
 .card .img img+img{opacity:0}
 .card:hover .img img{transform:scale(1.04)}
 .card:hover .img img+img{opacity:1}
@@ -158,7 +157,7 @@ section{padding:110px 0;position:relative}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.sv{position:relative;border-radius:var(--r);padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sv{position:relative;border-radius:var(--r);padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:transform .35s var(--ease-out)}
 .sv:hover{transform:translateY(-4px)}
 .sv.lime{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}
 .sv.lime .mono{color:rgba(8,16,6,.65)}
@@ -176,7 +175,7 @@ section{padding:110px 0;position:relative}
 /* process */
 .proc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .ps{padding:30px 28px 10px 0;position:relative}
-.ps::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--lime);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.ps::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--lime);transition:width 1.2s var(--ease-out)}
 .ps.in::before{width:calc(100% - 28px)}
 .ps .n{font-family:var(--mono);color:var(--lime);font-size:.8rem;letter-spacing:.1em}
 .ps h3{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:18px 0 10px}
@@ -214,7 +213,7 @@ footer{padding:60px 0 40px;color:var(--mute);font-size:.9rem}
 .fab{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;box-shadow:0 10px 30px rgba(184,255,60,.3);transition:transform .25s}
 .fab:hover{transform:scale(1.08)}.fab svg{width:26px;height:26px}
 
-.m .rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.m .rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out),filter .8s}
 .m .rv.in{opacity:1;transform:none;filter:none}
 
 /* busca da home */
@@ -283,7 +282,6 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
   .links{display:none}.menu-btn{display:grid}
   .cform{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(3,1fr)}
-  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .svc{grid-template-columns:1fr 1fr}.sv.wide{grid-column:span 2}
   .faqw,.sh{grid-template-columns:1fr}.sh p{justify-self:start}
   .ft{grid-template-columns:1fr 1fr}
@@ -303,7 +301,7 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.m .rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
 </style>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("m")</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("m");/* segurança: se a camada de motion não carregar, o conteúdo aparece mesmo assim */setTimeout(function(){if(!document.documentElement.classList.contains("fx"))document.querySelectorAll(".rv,.ps").forEach(function(e){e.classList.add("in")})},4000)}</script>
 </head>
 <body>
 <a class="skip" href="#catalogo">Ir para o catálogo</a>
@@ -314,19 +312,29 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
   <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10 3 7.5 4.5 9 8 12 8Zm0 0s2-5 4.5-3.5S15 8 12 8Z"/></g></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v7h14v-7M10 20v-4h4v4"/></g></symbol>
   <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></g></symbol>
+  <symbol id="c-vase" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 3h6M10 3v3c-3 2-4 5-3 9 .6 2.6 2.4 5 5 6 2.6-1 4.4-3.4 5-6 1-4 0-7-3-9V3"/></symbol>
+  <symbol id="c-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M7 9V5M11 9V4M15 9V6"/></g></symbol>
+  <symbol id="c-stand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="3" width="8" height="12" rx="1.5"/><path d="M6 21h12M12 15v6M9 18l3-3 3 3"/></g></symbol>
+  <symbol id="c-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 12h18M9 4v16M15 12v8"/></g></symbol>
+  <symbol id="c-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="c-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10 3 7.5 4.5 9 8 12 8Zm0 0s2-5 4.5-3.5S15 8 12 8Z"/></g></symbol>
+  <symbol id="c-game" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 8h10a4 4 0 0 1 4 4l.5 4a2.5 2.5 0 0 1-4.3 2L15 16H9l-2.2 2a2.5 2.5 0 0 1-4.3-2L3 12a4 4 0 0 1 4-4Zm1 3v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/></symbol>
+  <symbol id="c-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 5V3h6v2"/><circle cx="12" cy="11" r="2.5"/><path d="M8 17c.8-1.8 2.2-2.5 4-2.5s3.2.7 4 2.5"/></g></symbol>
+  <symbol id="c-sign" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="10" rx="1.5"/><path d="M12 15v5M8 20h8M7 10h10"/></g></symbol>
+  <symbol id="c-desk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="9" width="7" height="11" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/><path d="M6 9V4M9 9V6"/></g></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7Z"/><path d="M3 7l9 5 9-5M12 12v10"/></g></symbol>
 </svg>
 
-<header id="hdr"><div class="wrap nav">
+<header id="hdr"><div class="pbar" aria-hidden="true"><i></i></div><div class="wrap nav">
   <a class="brand" href="#inicio" aria-label="Subuluk 3D, início"><img src="logo.png" alt="" width="30" height="30">SUBULUK<b>3D</b></a>
   <nav class="links" aria-label="Menu principal"><a href="catalogo.html">Catálogo</a><a href="#empresas">Empresas</a><a href="#processo">Processo</a><a href="#duvidas">Dúvidas</a></nav>
   <div class="hdr-r">
-    <a class="pill sm" href="#contato" data-wa aria-label="Pedir orçamento pelo WhatsApp"><span class="t">Pedir orçamento</span><span class="ar"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
+    <span data-cart-slot></span>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span></button>
   </div>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Menu" hidden>
-  <a href="catalogo.html">Catálogo completo <span>01</span></a><a href="#empresas">Empresas <span>02</span></a><a href="#processo">Processo <span>03</span></a><a href="#duvidas">Dúvidas <span>04</span></a><a href="#contato">Orçamento <span>05</span></a>
+  <a href="catalogo.html">Catálogo completo <span>01</span></a><a href="#empresas">Empresas <span>02</span></a><a href="#processo">Processo <span>03</span></a><a href="#duvidas">Dúvidas <span>04</span></a><a href="#" data-cart-open>Meu pedido <span>05</span></a>
   <a class="pill" href="#" data-wa>Chamar no WhatsApp<span class="ar"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
 </nav>
 
@@ -335,21 +343,42 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
   <canvas id="gl" aria-hidden="true"></canvas>
   <div aria-hidden="true">
   <div class="hud tl"><span class="dot"></span>Status: <b>imprimindo</b><br>Bico 0.4 mm · 215 °C</div>
-  <div class="hud tr">23.62° S · 45.41° W<br>Caraguatatuba / SP</div>
   <div class="hud bl">Camada <b id="layer">001</b> / 240<br>Altura 0.20 mm</div>
-  <div class="hud br">Scroll ↓<br>Catálogo</div>
+  <div class="hud br">Role para ver<br>a peça imprimir<span class="sl"></span></div>
   </div>
-  <div class="wrap hc">
-    <div class="shots rv">
-      <div class="shot"><img src="fotos/produtos/luminaria.webp" alt="Luminária ondulada impressa em 3D"></div>
-      <div class="shot"><img src="fotos/produtos/placa-nfc-avaliacao.webp" alt="Placa NFC de avaliação Google"></div>
-      <div class="shot"><img src="fotos/produtos/suporte-headset.webp" alt="Suporte para headset"></div>
+  <div class="wrap hgrid">
+    <div class="hc">
+      <span class="eyebrow mono rv"><span class="dot"></span>Estúdio de impressão 3D · Litoral Norte</span>
+      <h1 class="rv">Ideias que <em>ganham forma</em><span class="cur" aria-hidden="true"></span></h1>
+      <p class="lead rv">Impressão 3D sob medida em Caraguatatuba. Placas NFC, brindes, organizadores e peças técnicas para você e para a sua empresa.</p>
+      <div class="cta rv">
+        <a class="pill" href="#como-pedir">Fazer pedido<span class="ar"><svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+        <a class="ghost" href="#catalogo">Ver catálogo</a>
+      </div>
+      <ul class="proof rv" aria-label="Como trabalhamos">
+        <li><b>0.2 mm</b><span>por camada</span></li>
+        <li><b>Orçamento</b><span>antes de produzir</span></li>
+        <li><b>PLA · PETG</b><span>conforme o uso</span></li>
+      </ul>
     </div>
-    <h1 class="rv">Ideias que <em>ganham forma</em><span class="cur" aria-hidden="true"></span></h1>
-    <p class="lead rv">Impressão 3D sob medida em Caraguatatuba. Placas NFC, brindes, organizadores e peças técnicas para você e para a sua empresa.</p>
-    <div class="cta rv">
-      <a class="pill" href="#contato" data-wa>Pedir orçamento<span class="ar"><svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
-      <a class="ghost" href="#catalogo">Ver catálogo</a>
+    <div class="stage rv" id="stage" role="region" aria-roledescription="carrossel" aria-label="Vitrine de peças de exemplo">
+      <div class="st-track" id="stTrack">
+        <figure class="st-card" data-name="Luminária ondulada" data-cat="Decoração"><img src="fotos/produtos/luminaria.webp" alt="Luminária ondulada" width="600" height="600" draggable="false"><figcaption><span class="mono">Decoração</span>Luminária ondulada</figcaption></figure>
+        <figure class="st-card" data-name="Placa NFC de avaliação" data-cat="Empresas"><img src="fotos/produtos/placa-nfc-avaliacao.webp" alt="Placa NFC de avaliação" width="600" height="600" draggable="false"><figcaption><span class="mono">Empresas</span>Placa NFC de avaliação</figcaption></figure>
+        <figure class="st-card" data-name="Suporte para headset" data-cat="Suportes"><img src="fotos/produtos/suporte-headset.webp" alt="Suporte para headset" width="600" height="600" draggable="false"><figcaption><span class="mono">Suportes</span>Suporte para headset</figcaption></figure>
+        <figure class="st-card" data-name="Porta-canetas hexagonal" data-cat="Porta-objetos"><img src="fotos/produtos/porta-canetas-hex.webp" alt="Porta-canetas hexagonal" width="600" height="600" draggable="false" loading="lazy"><figcaption><span class="mono">Porta-objetos</span>Porta-canetas hexagonal</figcaption></figure>
+        <figure class="st-card" data-name="Chaveiro com nome" data-cat="Personalizados"><img src="fotos/produtos/chaveiro-nome.webp" alt="Chaveiro com nome" width="600" height="600" draggable="false" loading="lazy"><figcaption><span class="mono">Personalizados</span>Chaveiro com nome</figcaption></figure>
+        <figure class="st-card" data-name="Organizador de mesa" data-cat="Organização"><img src="fotos/produtos/organizador-mesa.webp" alt="Organizador de mesa" width="600" height="600" draggable="false" loading="lazy"><figcaption><span class="mono">Organização</span>Organizador de mesa</figcaption></figure>
+        <figure class="st-card" data-name="Farol em miniatura" data-cat="Litoral Norte"><img src="fotos/produtos/farol-miniatura.webp" alt="Farol em miniatura" width="600" height="600" draggable="false" loading="lazy"><figcaption><span class="mono">Litoral Norte</span>Farol em miniatura</figcaption></figure>
+        <figure class="st-card" data-name="Display NFC de mesa" data-cat="Empresas"><img src="fotos/produtos/display-nfc-mesa.webp" alt="Display NFC de mesa" width="600" height="600" draggable="false" loading="lazy"><figcaption><span class="mono">Empresas</span>Display NFC de mesa</figcaption></figure>
+      </div>
+      <div class="st-bar">
+        <button class="st-btn" type="button" data-st="-1" aria-label="Peça anterior"><svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+        <div class="st-info" aria-live="polite"><span class="mono" id="stIdx">01 / 08</span><strong id="stName">Luminária ondulada</strong></div>
+        <button class="st-ask" id="stAsk" type="button">Adicionar ao pedido</button>
+        <button class="st-btn" type="button" data-st="1" aria-label="Próxima peça"><svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+      </div>
+      <span class="st-hint mono" aria-hidden="true">Arraste para girar</span>
     </div>
   </div>
 </section>
@@ -361,14 +390,44 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
     <div class="stat"><span class="mono">// Catálogo</span><strong id="count">27</strong><p>peças prontas para personalizar</p></div>
     <div class="stat"><span class="mono">// Precisão</span><strong>0.2<small>mm</small></strong><p>por camada de impressão</p></div>
     <div class="stat"><span class="mono">// Materiais</span><strong>PLA<small>+PETG</small></strong><p>escolhidos conforme o uso</p></div>
-    <div class="stat"><span class="mono">// Região</span><strong>LN<small>SP</small></strong><p>Caraguatatuba e Litoral Norte</p></div>
   </div>
+</div></section>
+
+<section class="how" id="como-pedir" aria-labelledby="how-t"><div class="wrap">
+  <div class="sh">
+    <div class="rv"><div class="idx"><span class="mono">00</span><i></i><span class="mono">Como pedir</span></div><h2 id="how-t">Seu pedido em<br><em>três passos.</em></h2></div>
+    <p class="rv">Comece pela busca. Não achou? Veja os departamentos. Ainda não? A gente faz sob medida.</p>
+  </div>
+  <ol class="steps">
+    <li class="step rv">
+      <div class="sp-h"><span class="sp-n">01</span><span class="mono">Pesquise</span></div>
+      <h3>Busque pelo nome da peça</h3>
+      <p>Digite o que precisa e veja na hora se já temos pronta.</p>
+      <form class="sp-q" action="catalogo.html" role="search">
+        <label for="sq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar peça</label>
+        <input id="sq" name="q" type="search" placeholder="ex.: suporte de celular" enterkeyhint="search" autocomplete="off">
+        <button type="submit" aria-label="Buscar"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></svg></button>
+      </form>
+    </li>
+    <li class="step rv">
+      <div class="sp-h"><span class="sp-n">02</span><span class="mono">Não achou? Explore</span></div>
+      <h3>Navegue pelos departamentos</h3>
+      <p>Peças organizadas por uso, com fotos, medidas e cores.</p>
+      <div class="sp-deps" id="spDeps"><a class="sp-chip" href="catalogo.html">Ver catálogo</a></div>
+    </li>
+    <li class="step step-x rv">
+      <div class="sp-h"><span class="sp-n">03</span><span class="mono">Ainda não? Sob medida</span></div>
+      <h3>Peça personalizada</h3>
+      <p>Mande a ideia, as medidas ou uma foto. Nossa equipe avalia e responde o mais rápido possível.</p>
+      <a class="sp-go" href="#contato" data-custom>Pedir peça personalizada<span class="ar"><svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+    </li>
+  </ol>
 </div></section>
 
 <section id="catalogo"><div class="wrap">
   <div class="sh">
-    <div class="rv"><div class="idx"><span class="mono">01</span><i></i><span class="mono">Catálogo</span></div><h2>Peças prontas<br>para <em>imprimir.</em></h2></div>
-    <p class="rv">Toque numa peça e o pedido já vai pro WhatsApp com o código. Medida, texto e cor podem ser ajustados.</p>
+    <div class="rv"><div class="idx"><span class="mono">01</span><i></i><span class="mono">Catálogo</span></div><h2>O que dá para<br><em>imprimir.</em></h2></div>
+    <p class="rv">De decoração a peças técnicas: escolha um departamento ou busque o que precisa. Medida, texto e cor são ajustados ao seu pedido.</p>
   </div>
   <form class="hsearch" action="catalogo.html" role="search">
     <label for="hq" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar no catálogo</label>
@@ -378,8 +437,14 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
   </form>
   <div class="tabs" role="group" aria-label="Filtrar por categoria" id="tabs"></div>
   <div class="grid" id="grid" aria-live="polite"></div>
-  <p style="margin-top:28px;text-align:center"><a class="ghost" href="catalogo.html">Catálogo completo com busca e detalhes →</a></p>
-  <nav class="deps" id="deps" aria-label="Departamentos do catálogo" hidden></nav>
+  <div class="rail-wrap" id="railWrap" hidden>
+    <div class="rail-head"><span class="mono">Explore por departamento</span>
+      <div class="rail-ctl"><button class="st-btn" type="button" data-rail="-1" aria-label="Departamentos anteriores"><svg aria-hidden="true"><use href="#i-ar"/></svg></button><button class="st-btn" type="button" data-rail="1" aria-label="Próximos departamentos"><svg aria-hidden="true"><use href="#i-ar"/></svg></button></div>
+    </div>
+    <nav class="rail" id="rail" aria-label="Departamentos do catálogo"></nav>
+    <div class="rail-prog" aria-hidden="true"><i id="railProg"></i></div>
+  </div>
+  <p style="margin-top:32px;text-align:center"><a class="ghost" href="catalogo.html">Catálogo completo com busca e detalhes →</a></p>
 </div></section>
 
 <section id="empresas" style="padding-top:20px"><div class="wrap">
@@ -390,8 +455,11 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
   <div class="svc">
     <div class="sv lime wide rv">
       <div class="tx"><div><span class="mono">SUB-001 · NFC</span><h3>Placas e displays NFC</h3><p>O cliente encosta o celular e abre sua avaliação no Google, o cardápio, o Instagram ou o WhatsApp. Sem aplicativo.</p></div>
-      <a class="pill sm" href="#contato" data-wa data-msg="Olá! Quero saber sobre placas e displays NFC para a minha empresa.">Quero para minha empresa<span class="ar"><svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></div>
-      <div class="ph"><img src="fotos/produtos/display-nfc-mesa.webp" alt="Display NFC de mesa" loading="lazy"></div>
+      <a class="pill sm" href="#" data-cart-add='{"nome":"Placa ou display NFC para empresa","tipo":"produto","ref":"NFC","extra":"Avaliação no Google, cardápio, Instagram ou WhatsApp"}'>Adicionar ao pedido<span class="ar"><svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></div>
+      <div class="ph"><img src="fotos/produtos/display-nfc-mesa.webp" alt="Display NFC de mesa" loading="lazy">
+        <div class="nfc" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span>
+          <div class="ntoast"><span class="nlogo"><svg><use href="#i-nfc"/></svg></span><span class="ntx"><b>Sua empresa</b><span>Avalie no Google</span></span><span class="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span></div>
+        </div></div>
     </div>
     <div class="sv rv"><span class="ico"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><span class="mono">Brindes</span><div><h3>Brindes com sua marca</h3><p>Chaveiros e lembranças com logotipo para eventos, campanhas e clientes.</p></div></div>
     <div class="sv rv"><span class="ico"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><span class="mono">Food service</span><div><h3>Restaurantes e cafés</h3><p>Displays de mesa e suportes que levam o cliente ao cardápio e às redes.</p></div></div>
@@ -427,18 +495,15 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
 
 <section id="contato" style="padding-top:20px"><div class="wrap">
   <div class="final rv">
-    <span class="mono">// Pronto para imprimir</span>
+    <span class="mono">// Peça sob medida</span>
     <h2 style="margin-top:18px">Bora dar <em>forma</em><br>à sua ideia?</h2>
     <div class="cform">
       <div class="info">
-        <p>Preencha o pedido e ele abre pronto no seu WhatsApp. Você revisa e envia. Se preferir, chame direto.</p>
+        <p>Descreva a peça e adicione ao seu pedido, junto com o que escolheu no catálogo. No final, você revisa tudo e envia de uma vez. A equipe avalia e responde o mais rápido possível.</p>
         <ul><li>Resposta com orçamento e prazo</li><li>Produção só depois da sua aprovação</li><li>Entrega ou retirada no Litoral Norte</li></ul>
         <div class="cta" style="justify-content:flex-start;margin-top:26px"><a class="ghost" href="#" data-wa><span data-wa-label>(12) 98229-9331</span></a></div>
       </div>
-      <form class="qf" id="qf" novalidate aria-describedby="qf-priv">
-        <div class="f"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required maxlength="80" aria-describedby="e-nome"><span class="err" id="e-nome" aria-live="polite"></span></div>
-        <div class="f"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" placeholder="(12) 90000-0000" aria-describedby="e-tel"><span class="err" id="e-tel" aria-live="polite"></span></div>
-        <div class="f"><label for="f-cidade">Cidade <span class="opt">(opcional)</span></label><input id="f-cidade" name="cidade" autocomplete="address-level2" maxlength="60"></div>
+      <form class="qf" id="qf" novalidate>
         <div class="f"><label for="f-tipo">O que você precisa?</label><select id="f-tipo" name="tipo"><option>Placa ou display NFC</option><option>Chaveiros e brindes</option><option>Decoração</option><option>Organização e escritório</option><option>Peça sob medida</option><option>Outro</option></select></div>
         <div class="f"><label for="f-qtd">Quantidade <span class="opt">(aprox.)</span></label><input id="f-qtd" name="qtd" inputmode="numeric" maxlength="10"></div>
         <div class="f"><label for="f-prazo">Para quando? <span class="opt">(opcional)</span></label><input id="f-prazo" name="prazo" maxlength="40" placeholder="ex.: até 10/12"></div>
@@ -448,8 +513,7 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
           <div class="qprev" id="qprev" hidden><img id="qimg" alt="Prévia da foto escolhida"><span id="qname"></span><button type="button" id="qrm" aria-label="Remover foto">Remover</button></div>
           <span class="hint" id="h-foto">Desenho, foto da peça quebrada ou referência. A foto não fica no site: ela vai junto para o WhatsApp.</span><span class="err" id="e-foto" aria-live="polite"></span></div>
         <div class="hp" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
-        <div class="f full"><label class="chk"><input type="checkbox" id="f-ok" name="ok" required aria-describedby="e-ok"><span id="qf-priv">Concordo que a Subuluk 3D use esses dados para responder ao meu pedido de orçamento, conforme a <a href="privacidade.html">Política de Privacidade</a>. Nada é guardado no site: a mensagem é enviada pelo WhatsApp.</span></label><span class="err" id="e-ok" aria-live="polite"></span></div>
-        <div class="full send"><button class="pill" type="submit">Enviar pelo WhatsApp<span class="ar"><svg aria-hidden="true"><use href="#i-ar"/></svg></span></button><span class="ok" id="qf-ok" role="status"></span></div>
+        <div class="full send"><button class="pill" type="submit">Adicionar ao pedido<span class="ar"><svg aria-hidden="true"><use href="#i-ar"/></svg></span></button><span class="ok" id="qf-ok" role="status"></span></div>
       </form>
     </div>
   </div>
@@ -468,7 +532,7 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
 
 <a class="fab" href="#" data-wa aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
-<script id="data" type="application/json">{"whatsapp":"5512982299331","departamentos":[{"id":"decoracao","nome":"Decoração","desc":"Vasos, luminárias, esculturas, letreiros e peças que deixam a casa com a sua cara.","icone":"c-vase"},{"id":"porta-objetos","nome":"Porta-objetos","desc":"Um lugar certo para cada coisa: canetas, chaves, joias, controles e muito mais.","icone":"c-box"},{"id":"suportes","nome":"Suportes","desc":"Suportes para celular, fone, controle, notebook, parede e expositores.","icone":"c-stand"},{"id":"organizacao","nome":"Organização","desc":"Organizadores para mesa, gavetas, cabos, oficina, cozinha e hobbies.","icone":"c-grid"},{"id":"utilidades","nome":"Utilidades","desc":"Ganchos, peças de reposição, pet, carro, praia e eletrônica.","icone":"c-gear"},{"id":"personalizados","nome":"Personalizados e Presentes","desc":"Chaveiros, presentes, lembrancinhas e topos de bolo com nome, foto ou logo.","icone":"c-gift"},{"id":"geek","nome":"Geek e Hobbies","desc":"Games, RPG, colecionáveis, brinquedos, cosplay, maker e música.","icone":"c-game"},{"id":"profissoes","nome":"Por Profissão","desc":"Peças pensadas para o dia a dia de cada profissão, com o seu nome ou logo.","icone":"c-badge"},{"id":"empresas","nome":"Para Empresas","desc":"Placas NFC, sinalização, expositores, brindes com a sua marca e peças técnicas.","icone":"c-sign"}],"nichos":[{"id":"vasos","grupo":"decoracao","nome":"Vasos e Cachepôs","desc":"Vasos decorativos, cachepôs e kits que valorizam a textura das camadas.","icone":"c-vase","subs":["Vasos","Cachepôs","Kits de vasos"]},{"id":"luminarias","grupo":"decoracao","nome":"Luminárias e Abajures","desc":"Luminárias de mesa, abajures e cúpulas com luz difusa.","icone":"c-lamp","subs":["Luminárias de mesa","Abajures","Luminárias de parede"]},{"id":"esculturas","grupo":"decoracao","nome":"Esculturas e Objetos","desc":"Esculturas, bustos e objetos minimalistas para estantes e mesas.","icone":"c-cube","subs":["Esculturas","Bustos","Objetos minimalistas"]},{"id":"letreiros","grupo":"decoracao","nome":"Letreiros e Nomes 3D","desc":"Nomes, frases, letras e números de casa em 3D.","icone":"c-pen","subs":["Nomes e frases","Letras decorativas","Números de casa"]},{"id":"quadros","grupo":"decoracao","nome":"Quadros e Painéis","desc":"Quadros em relevo, mapas 3D e painéis de parede.","icone":"c-frame","subs":["Quadros em relevo","Mapas 3D","Painéis de parede"]},{"id":"turismo-regional","grupo":"decoracao","nome":"Praia e Litoral Norte","desc":"Ímãs, chaveiros e miniaturas inspirados em Caraguatatuba e região.","icone":"c-wave","subs":["Ímãs de geladeira","Chaveiros de cidades","Miniaturas","Mapas da região"]},{"id":"plantas-jardim","grupo":"decoracao","nome":"Plantas e Jardim","desc":"Vasos autoirrigáveis, suportes de parede e marcadores para hortas e plantas.","icone":"c-leaf","subs":["Vasos autoirrigáveis","Vasos para suculentas","Suportes de parede","Marcadores de plantas"]},{"id":"datas-comemorativas","grupo":"decoracao","nome":"Datas Comemorativas","desc":"Enfeites para Natal, Páscoa, Halloween e outras datas especiais.","icone":"c-tree","subs":["Natal","Páscoa","Halloween","Outras datas"]},{"id":"porta-canetas","grupo":"porta-objetos","nome":"Porta-canetas e Lápis","desc":"Porta-canetas, porta-lápis e porta-pincéis para mesa e ateliê.","icone":"c-pen","subs":["Porta-canetas","Porta-lápis","Porta-pincéis"]},{"id":"porta-chaves","grupo":"porta-objetos","nome":"Porta-chaves","desc":"Porta-chaves de parede e de mesa para nunca mais perder a chave.","icone":"c-key","subs":["Porta-chaves de parede","Porta-chaves de mesa"]},{"id":"porta-joias","grupo":"porta-objetos","nome":"Porta-joias e Relógios","desc":"Porta-joias, porta-anéis, porta-brincos e porta-relógios.","icone":"c-gem","subs":["Porta-joias","Porta-anéis","Porta-brincos","Porta-relógios"]},{"id":"porta-controles","grupo":"porta-objetos","nome":"Porta-controles","desc":"Porta-controles remotos de mesa e de parede.","icone":"c-box","subs":["Porta-controles de mesa","Porta-controles de parede"]},{"id":"porta-oculos","grupo":"porta-objetos","nome":"Porta-óculos","desc":"Porta-óculos de mesa e de parede.","icone":"c-glasses","subs":["Porta-óculos de mesa","Porta-óculos de parede"]},{"id":"porta-cartoes","grupo":"porta-objetos","nome":"Porta-cartões e Porta-retratos","desc":"Porta-cartões, porta-retratos e porta-crachás.","icone":"c-frame","subs":["Porta-cartões","Porta-retratos","Porta-crachás"]},{"id":"porta-cozinha","grupo":"porta-objetos","nome":"Porta-temperos e Utensílios","desc":"Porta-temperos, porta-utensílios, porta-guardanapos e porta-copos.","icone":"c-kitchen","subs":["Porta-temperos","Porta-utensílios","Porta-guardanapos","Porta-copos"]},{"id":"porta-banheiro","grupo":"porta-objetos","nome":"Porta-escovas e Banheiro","desc":"Porta-escovas, saboneteiras e porta-algodão.","icone":"c-drop","subs":["Porta-escovas","Saboneteiras","Porta-algodão"]},{"id":"suporte-celular","grupo":"suportes","nome":"Celular e Tablet","desc":"Suportes de mesa, parede e cama para celular e tablet.","icone":"c-phone","subs":["Suportes de mesa","Suportes de parede","Suportes de cama"]},{"id":"suporte-headset","grupo":"suportes","nome":"Fones e Headsets","desc":"Suportes e ganchos para fones e headsets.","icone":"c-headset","subs":["Suportes de headset","Ganchos de mesa"]},{"id":"suporte-controle","grupo":"suportes","nome":"Controles de Videogame","desc":"Suportes, docks e bases para controles.","icone":"c-game","subs":["Suportes de controle","Docks e bases"]},{"id":"suporte-notebook","grupo":"suportes","nome":"Notebook e Monitor","desc":"Suportes de notebook, elevadores de monitor e suportes de teclado.","icone":"c-desk","subs":["Suportes de notebook","Elevadores de monitor","Suportes de teclado"]},{"id":"suporte-speaker","grupo":"suportes","nome":"Alexa e Smart Speakers","desc":"Suportes de mesa e de parede para assistentes e caixas de som.","icone":"c-speaker","subs":["Suportes de mesa","Suportes de parede"]},{"id":"expositores","grupo":"suportes","nome":"Expositores","desc":"Expositores para miniaturas, colecionáveis, medalhas e balcão.","icone":"c-star","subs":["Miniaturas e colecionáveis","Medalhas e troféus","Expositores de balcão"]},{"id":"suportes-parede","grupo":"suportes","nome":"Suportes de Parede","desc":"Suportes de parede para ferramentas, instrumentos, bicicleta e capacete.","icone":"c-tool","subs":["Ferramentas","Violão e instrumentos","Bicicleta e capacete"]},{"id":"org-mesa","grupo":"organizacao","nome":"Mesa e Escritório","desc":"Organizadores de mesa, bandejas e porta-documentos.","icone":"c-desk","subs":["Organizadores de mesa","Bandejas","Porta-documentos"]},{"id":"divisorias","grupo":"organizacao","nome":"Divisórias de Gaveta","desc":"Divisórias modulares e bandejas sob medida para gavetas.","icone":"c-grid","subs":["Divisórias modulares","Bandejas de gaveta"]},{"id":"org-cabos","grupo":"organizacao","nome":"Cabos e Fios","desc":"Clipes, passa-cabos e canaletas para esconder a bagunça.","icone":"c-cable","subs":["Clipes de cabo","Passa-cabos","Canaletas"]},{"id":"ferramentas-oficina","grupo":"organizacao","nome":"Oficina e Ferramentas","desc":"Organizadores de parafusos, suportes de brocas e peças de bancada.","icone":"c-tool","subs":["Organizadores de parafusos","Suportes de brocas e bits","Acessórios de bancada"]},{"id":"cozinha-casa","grupo":"organizacao","nome":"Cozinha e Despensa","desc":"Organizadores de despensa, de gaveta e suportes para a cozinha.","icone":"c-kitchen","subs":["Organizadores de despensa","Organizadores de gaveta","Suportes de cozinha"]},{"id":"org-maquiagem","grupo":"organizacao","nome":"Maquiagem e Cosméticos","desc":"Organizadores de maquiagem, porta-pincéis e porta-batons.","icone":"c-gem","subs":["Organizadores de maquiagem","Porta-pincéis","Porta-batons"]},{"id":"org-costura","grupo":"organizacao","nome":"Costura e Artesanato","desc":"Porta-linhas, organizadores de agulhas e porta-fitas.","icone":"c-scissors","subs":["Porta-linhas","Organizadores de agulhas","Porta-fitas"]},{"id":"org-brinquedos","grupo":"organizacao","nome":"Brinquedos e LEGO","desc":"Caixas de peças e expositores para brinquedos e LEGO.","icone":"c-puzzle","subs":["Caixas de peças","Expositores de LEGO"]},{"id":"casa-utilidades","grupo":"utilidades","nome":"Ganchos e Cabideiros","desc":"Ganchos de parede, cabideiros e ganchos adesivos.","icone":"c-house","subs":["Ganchos de parede","Cabideiros","Ganchos adesivos"]},{"id":"pecas-reposicao","grupo":"utilidades","nome":"Peças de Reposição","desc":"Reproduzimos peças quebradas ou que não se acham mais: tampas, engrenagens, presilhas e suportes.","icone":"c-gear","subs":["Tampas e presilhas","Engrenagens","Suportes e fixadores","Peças sob medida"]},{"id":"pet-shop","grupo":"utilidades","nome":"Pet","desc":"Plaquinhas de identificação, comedouros elevados e acessórios para pets.","icone":"c-pet","subs":["Identificadores","Comedouros elevados","Porta-saquinhos","Acessórios para coleiras"]},{"id":"automotivo","grupo":"utilidades","nome":"Carro","desc":"Organizadores, suportes e acessórios para o interior do carro.","icone":"c-car","subs":["Organizadores automotivos","Suportes de celular","Acessórios internos"]},{"id":"praia-viagem","grupo":"utilidades","nome":"Praia e Viagem","desc":"Prendedores de canga, porta-celular de praia e acessórios de viagem.","icone":"c-sun","subs":["Prendedores de canga","Porta-celular de praia","Acessórios de viagem"]},{"id":"casa-inteligente","grupo":"utilidades","nome":"Eletrônica e Casa Inteligente","desc":"Cases para eletrônicos, suportes de sensores e câmeras e acessórios maker.","icone":"c-robot","subs":["Cases para eletrônicos","Suportes de sensores e câmeras","Acessórios maker"]},{"id":"chaveiros","grupo":"personalizados","nome":"Chaveiros","desc":"Chaveiros com nome, logo, cidade ou tema, em várias cores.","icone":"c-key","subs":["Chaveiros com nome","Chaveiros com logo","Chaveiros de cidades","Chaveiros temáticos"]},{"id":"presentes-personalizados","grupo":"personalizados","nome":"Presentes","desc":"Presentes personalizados para Dia das Mães, dos Pais, dos Namorados e aniversários.","icone":"c-gift","subs":["Dia das Mães","Dia dos Pais","Dia dos Namorados","Aniversário"]},{"id":"festas-eventos","grupo":"personalizados","nome":"Festas e Lembrancinhas","desc":"Lembrancinhas, centros de mesa e letreiros para casamentos, aniversários e eventos.","icone":"c-party","subs":["Lembrancinhas de casamento","Lembrancinhas de aniversário","Chá de bebê","Formatura"]},{"id":"topos-bolo","grupo":"personalizados","nome":"Topos de Bolo","desc":"Topos de bolo com nome, temáticos e para casamento.","icone":"c-cake","subs":["Topos com nome","Topos temáticos","Topos de casamento"]},{"id":"moda-acessorios","grupo":"personalizados","nome":"Moda e Acessórios","desc":"Brincos, anéis e acessórios leves, com cores e formatos sob medida.","icone":"c-gem","subs":["Brincos","Anéis e pulseiras","Acessórios para bolsas"]},{"id":"games-tecnologia","grupo":"geek","nome":"Games e Setup","desc":"Organizadores, suportes e acessórios para o seu setup.","icone":"c-game","subs":["Organizadores de jogos","Acessórios gamer","Iluminação de setup"]},{"id":"jogos-mesa","grupo":"geek","nome":"Jogos de Mesa e RPG","desc":"Torres de dados, porta-cartas, organizadores de caixa e peças para jogos de tabuleiro.","icone":"c-dice","subs":["Torres de dados","Porta-cartas e deck box","Organizadores de jogos","Peças de reposição para jogos"]},{"id":"colecionaveis","grupo":"geek","nome":"Colecionáveis e Miniaturas","desc":"Miniaturas, dioramas e expositores para a sua coleção.","icone":"c-robot","subs":["Miniaturas","Dioramas","Expositores de coleção"]},{"id":"brinquedos-fidgets","grupo":"geek","nome":"Brinquedos e Fidgets","desc":"Fidgets, brinquedos articulados e quebra-cabeças impressos em 3D para todas as idades.","icone":"c-puzzle","subs":["Fidgets","Articulados","Quebra-cabeças","Brinquedos de montar"]},{"id":"cosplay-props","grupo":"geek","nome":"Cosplay e Props","desc":"Máscaras, capacetes e acessórios de fantasia, prontos para lixar e pintar.","icone":"c-mask","subs":["Máscaras e capacetes","Réplicas e props","Acessórios de fantasia"]},{"id":"maker-educacao","grupo":"geek","nome":"Maker e Educação","desc":"Protótipos, maquetes, peças para robótica e materiais didáticos para escolas e projetos.","icone":"c-edu","subs":["Protótipos","Maquetes","Robótica","Material didático"]},{"id":"musica","grupo":"geek","nome":"Música","desc":"Suportes de pedal, porta-palhetas e suportes de instrumento.","icone":"c-music","subs":["Suportes de pedal","Porta-palhetas","Suportes de instrumento"]},{"id":"prof-saude","grupo":"profissoes","nome":"Saúde","desc":"Peças para consultórios de dentistas, médicos, fisioterapeutas e psicólogos.","icone":"c-health","subs":["Dentistas","Médicos","Fisioterapeutas","Psicólogos","Enfermagem"]},{"id":"prof-beleza","grupo":"profissoes","nome":"Beleza e Estética","desc":"Peças para salões, barbearias, manicures e estúdios de estética.","icone":"c-scissors","subs":["Cabeleireiros","Barbeiros","Manicures","Esteticistas"]},{"id":"prof-alimentacao","grupo":"profissoes","nome":"Restaurantes, Bares e Cafés","desc":"Porta-cardápios, números de mesa, porta-guardanapos e placas NFC para o salão.","icone":"c-cup","subs":["Porta-cardápios","Números de mesa","Porta-guardanapos","Placas NFC"]},{"id":"prof-comercio","grupo":"profissoes","nome":"Lojas e Comércio","desc":"Expositores, porta-cartões e placas NFC para o balcão da sua loja.","icone":"c-shop","subs":["Expositores de balcão","Porta-cartões","Placas NFC"]},{"id":"prof-escritorio","grupo":"profissoes","nome":"Advocacia, Contabilidade e Imóveis","desc":"Peças para escritórios de advogados, contadores e corretores de imóveis.","icone":"c-briefcase","subs":["Advogados","Contadores","Corretores de imóveis"]},{"id":"prof-educacao","grupo":"profissoes","nome":"Educação","desc":"Peças e lembranças para professores e escolas.","icone":"c-edu","subs":["Professores","Escolas"]},{"id":"prof-tecnicos","grupo":"profissoes","nome":"Técnicos e Engenharia","desc":"Peças para mecânicos, eletricistas, engenheiros, arquitetos e TI.","icone":"c-tool","subs":["Mecânicos","Eletricistas","Engenheiros","Arquitetos","TI"]},{"id":"prof-turismo","grupo":"profissoes","nome":"Turismo e Hospedagem","desc":"Peças para pousadas, hotéis, náutica e surf no Litoral Norte.","icone":"c-wave","subs":["Pousadas","Hotéis","Náutica","Surf"]},{"id":"prof-pet","grupo":"profissoes","nome":"Veterinários e Pet Shops","desc":"Peças para clínicas veterinárias e pet shops.","icone":"c-pet","subs":["Veterinários","Pet shops"]},{"id":"prof-fitness","grupo":"profissoes","nome":"Academias e Personal","desc":"Peças para academias, estúdios e personal trainers.","icone":"c-dumbbell","subs":["Academias","Personal trainers","Estúdios"]},{"id":"comercio-empresas","grupo":"empresas","nome":"Placas e Displays NFC","desc":"Placas NFC de avaliação no Google e displays de balcão para Instagram, cardápio ou WhatsApp.","icone":"c-nfc","subs":["Placas NFC de avaliação","Displays NFC de mesa","NFC para Instagram e Wi-Fi"]},{"id":"expositores-balcao","grupo":"empresas","nome":"Expositores e Porta-cartões","desc":"Expositores em degraus, porta-cartões e displays para o balcão.","icone":"c-shop","subs":["Porta-cartões","Expositores","Displays de balcão"]},{"id":"sinalizacao","grupo":"empresas","nome":"Placas e Sinalização","desc":"Placas de porta, sinalização interna e letreiros com o logotipo da sua empresa.","icone":"c-sign","subs":["Placas de porta","Sinalização interna","Letreiros com logo","Placas de mesa"]},{"id":"brindes-corporativos","grupo":"empresas","nome":"Brindes Corporativos","desc":"Chaveiros, kits e brindes com a sua marca, em quantidade.","icone":"c-gift","subs":["Chaveiros com logo","Kits com logo","Brindes em quantidade"]},{"id":"prototipos","grupo":"empresas","nome":"Protótipos e Peças Técnicas","desc":"Protótipos, peças técnicas e pequenas séries para a sua empresa.","icone":"c-gear","subs":["Protótipos","Peças técnicas","Pequenas séries"]}],"produtos":[]}</script>
+<script id="data" type="application/json">{"whatsapp":"5512982299331","departamentos":[{"id":"escritorio","nome":"Escritório","desc":"Organizadores, suportes e acessórios para a mesa de trabalho e o home office.","icone":"c-desk"}],"nichos":[{"id":"escritorio","grupo":"escritorio","nome":"Escritório","desc":"Organizadores, suportes e porta-objetos para a mesa de trabalho.","icone":"c-desk","subs":[]}],"produtos":[]}</script>
 <script>
 /* ===== WebGL: fita líquida verde (shader próprio) ===== */
 (function(){
@@ -506,10 +570,9 @@ form.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(6,7,
   addEventListener("resize",size);size();
   addEventListener("pointermove",function(e){tx=e.clientX/innerWidth-.5;ty=.5-e.clientY/innerHeight});
   new IntersectionObserver(function(es){vis=es[0].isIntersecting;kick()}).observe(c);
-  var layer=document.getElementById("layer");
   function draw(now){mx+=(tx-mx)*.04;my+=(ty-my)*.04;
     gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLES,0,3);
-    if(layer)layer.textContent=String(1+Math.floor((now-t0)/400)%240).padStart(3,"0");}
+  }
   function paused(){return window.SBK&&SBK.isPaused&&SBK.isPaused()}
   var running=false;
   function loop(now){if(!vis||paused()){running=false;return}running=true;draw(now);requestAnimationFrame(loop)}
@@ -528,18 +591,28 @@ function init(D){
   function wa(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t||MSG)}
   document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.dataset.msg);a.target="_blank";a.rel="noopener"});
   var nichos={};D.nichos.forEach(function(n){nichos[n.id]=n});
-  /* sem produtos cadastrados, o contador mostra quantas categorias o catálogo atende */
-  var cEl=document.getElementById("count");
-  if(D.produtos.length)cEl.textContent=D.produtos.length;
-  else{cEl.textContent=D.nichos.length;var cP=cEl.parentNode.querySelector("p");if(cP)cP.textContent="categorias de peças sob medida"}
-  var tk=(D.departamentos&&D.departamentos.length?D.departamentos:D.nichos).map(function(n,i){return "<span><b>"+String(i+1).padStart(2,"0")+"</b> / "+esc(n.nome)+"</span>"}).join("");
+  /* contador: peças cadastradas; com o catálogo ainda vazio, mostra que ele está sendo montado */
+  var cEl=document.getElementById("count"),cP=cEl.parentNode.querySelector("p"),nP=D.produtos.length;
+  if(nP){cEl.textContent=nP;if(cP)cP.textContent=nP===1?"peça pronta para personalizar":"peças prontas para personalizar"}
+  else{cEl.textContent="Novo";if(cP)cP.textContent="catálogo sendo montado, peça por peça"}
+  /* faixa: departamentos + o que fazemos, repetidos até encher a largura da tela */
+  var TK=(D.departamentos||[]).map(function(n){return n.nome}).concat(["Sob medida","Placas NFC","Brindes com logo","Peças técnicas","Reposição de peças"]);
+  var tk=TK.map(function(t,i){return "<span><b>"+String(i+1).padStart(2,"0")+"</b> / "+esc(t)+"</span>"}).join("");
   document.getElementById("tick").innerHTML=tk+tk;
   var tabs=document.getElementById("tabs"),grid=document.getElementById("grid"),cur="all";
   /* preço opcional: número em reais; "precoAPartir" mostra "a partir de" */
   function preco(p){var v=Number(p.preco);if(!(v>0))return"";return(p.precoAPartir?"a partir de ":"")+v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  var deps=document.getElementById("deps"),DEP=(D.departamentos||[]).filter(function(g){return g&&g.id&&D.nichos.some(function(n){return n.grupo===g.id})});
-  if(deps&&DEP.length){deps.innerHTML=DEP.map(function(g){return '<a href="catalogo.html?d='+encodeURIComponent(g.id)+'">'+esc(g.nome)+'</a>'}).join("");deps.hidden=false}
+  var DEP=(D.departamentos||[]).filter(function(g){return g&&g.id&&D.nichos.some(function(n){return n.grupo===g.id})});
+  /* trilho de departamentos: cada cartão leva para o catálogo já filtrado */
+  var rail=document.getElementById("rail"),railWrap=document.getElementById("railWrap");
+  if(rail&&DEP.length){
+    rail.innerHTML=DEP.map(function(g,i){var c=D.nichos.filter(function(n){return n.grupo===g.id}).length;
+      return '<a class="dcard" href="catalogo.html?d='+encodeURIComponent(g.id)+'" draggable="false"><span class="dn mono">'+String(i+1).padStart(2,"0")+' / '+String(DEP.length).padStart(2,"0")+'</span>'+
+        '<span class="dic"><svg aria-hidden="true"><use href="#'+esc(g.icone||"i-cube")+'"/></svg></span><h3>'+esc(g.nome)+'</h3><p>'+esc(g.desc||"")+'</p>'+
+        '<span class="dct mono">'+c+' categorias<svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>'}).join("");
+    railWrap.hidden=false;document.dispatchEvent(new CustomEvent("sbk:rail"));
+  }
   function tab(id,l,c){return '<button class="tab" type="button" data-id="'+id+'" aria-pressed="'+(id===cur)+'">'+esc(l)+'<small>'+c+'</small></button>'}
   /* abas por departamento (com dados antigos sem departamentos, cai para as categorias) */
   function inTab(p,id){if(id==="all"||p.nicho===id)return true;var n=nichos[p.nicho];return !!(DEP.length&&n&&n.grupo===id)}
@@ -547,7 +620,7 @@ function init(D){
   var ar='<span class="go"><svg aria-hidden="true"><use href="#i-ar"/></svg></span>';
   function render(){
     var list=D.produtos.filter(function(p){return inTab(p,cur)}),big=false;
-    if(!D.produtos.length){tabs.hidden=true;grid.innerHTML='<p class="mono" style="grid-column:1/-1;color:var(--mute);text-align:center;padding:24px 0">Catálogo de fotos em montagem. Escolha um departamento abaixo e encomende a sua sob medida pelo WhatsApp.</p>';return}
+    if(!D.produtos.length){tabs.hidden=true;grid.innerHTML="";grid.hidden=true;return}
     grid.innerHTML=list.map(function(p,i){
       var isBig=p.destaque&&!big&&i===0;if(isBig)big=true;var f=p.fotos||[];
       var msg="Olá! Vi no site a peça "+p.nome+" ("+p.ref+") e quero um orçamento.";
@@ -562,10 +635,10 @@ function init(D){
   grid.addEventListener("pointermove",function(e){var c=e.target.closest(".card");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
   render();
   var hdr=document.getElementById("hdr");function hs(){hdr.classList.toggle("solid",scrollY>40)}addEventListener("scroll",hs,{passive:true});hs();
-  if(document.documentElement.classList.contains("m")){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
-    document.querySelectorAll(".rv,.ps").forEach(function(el){var s=el.parentElement.children,i=Array.prototype.indexOf.call(s,el);el.style.transitionDelay=Math.min(i,4)*90+"ms";io.observe(el)});
-  } else document.querySelectorAll(".ps").forEach(function(el){el.classList.add("in")});
+  /* passo 2: atalhos para cada departamento */
+  var spD=document.getElementById("spDeps");
+  if(spD&&D.departamentos&&D.departamentos.length)spD.innerHTML=D.departamentos.map(function(g){return '<a class="sp-chip" href="catalogo.html?d='+encodeURIComponent(g.id)+'">'+esc(g.nome)+'</a>'}).join("")+'<a class="sp-chip ghost-c" href="catalogo.html">Catálogo completo</a>';
+  document.dispatchEvent(new CustomEvent("sbk:data"));
 }
 
 /* ===== Menu mobile (teclado: Esc fecha, foco volta ao botão) ===== */
@@ -614,39 +687,24 @@ function init(D){
   }
   function canShare(file){try{return!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(x){return false}}
   f.addEventListener("submit",function(e){
-    e.preventDefault();ok.textContent="";var old=f.querySelector(".fotobtn");if(old)old.remove();
+    e.preventDefault();ok.textContent="";
     if(f.site.value)return; // robô
-    var tel=f.tel.value.replace(/\D/g,"");
-    var v=[err("f-nome",f.nome.value.trim().length<2?"Informe seu nome.":""),
-           err("f-tel",tel.length<10||tel.length>13?"Informe um WhatsApp com DDD.":""),
-           err("f-msg",f.msg.value.trim().length<5?"Conte um pouco do que você precisa.":""),
-           err("f-ok",!f.ok.checked?"Para enviar, marque a concordância com o uso dos dados.":"")];
-    var bad=f.querySelector('[aria-invalid="true"]');if(bad){bad.focus();return}
-    var L=["Olá! Quero um orçamento pelo site da Subuluk 3D.","","*Nome:* "+f.nome.value.trim(),"*WhatsApp:* "+f.tel.value.trim()];
-    if(f.cidade.value.trim())L.push("*Cidade:* "+f.cidade.value.trim());
-    L.push("*Tipo:* "+f.tipo.value);
-    if(f.qtd.value.trim())L.push("*Quantidade:* "+f.qtd.value.trim());
-    if(f.prazo.value.trim())L.push("*Prazo:* "+f.prazo.value.trim());
-    L.push("","*Pedido:* "+f.msg.value.trim());
-    var file=foto;
-    if(file)L.push("","*Foto de referência:* envio logo abaixo.");
-    var url="https://wa.me/"+((window.SBK&&SBK.config.WHATSAPP)||"5512982299331")+"?text="+encodeURIComponent(L.join("\n"));
-    if(window.SBK)SBK.track("generate_lead",{form_name:"orcamento",lead_type:f.tipo.value,com_foto:!!file});
-    /* a cópia começa ainda dentro do clique (exigência do navegador), antes de abrir o WhatsApp */
-    var copied=file?copyFoto(file):Promise.resolve(false);
-    var w=window.open(url,"_blank");if(w)w.opener=null;
-    var go=function(){if(!w)location.href=url};
-    if(!file){ok.textContent="Pronto! Abrimos o WhatsApp com o seu pedido. É só tocar em enviar.";f.reset();go();return}
-    copied.then(function(c){
-      ok.textContent="Pronto! Abrimos o WhatsApp com o seu pedido. Envie o texto e depois a foto: "+
-        (c?"ela já foi copiada, é só colar na conversa (Ctrl+V no computador, ou segure o campo de mensagem e toque em Colar no celular).":"na conversa, toque no clipe 📎 e escolha a foto.");
-      if(canShare(file)){var b=document.createElement("button");b.type="button";b.className="fotobtn";b.textContent="Enviar a foto pelo WhatsApp";
-        b.onclick=function(){navigator.share({files:[file],text:"Foto de referência do meu pedido"}).catch(function(){})};
-        ok.parentNode.appendChild(b)}
-      f.reset();setFoto(null);go();
-    });
+    if(!err("f-msg",f.msg.value.trim().length<5?"Conte um pouco do que você precisa.":"")){f.msg.focus();return}
+    if(!window.SBKCart){ok.textContent="Não foi possível abrir o carrinho. Atualize a página.";return}
+    var ex=[];if(f.prazo.value.trim())ex.push("Para: "+f.prazo.value.trim());
+    SBKCart.add({tipo:"personalizado",nome:"Sob medida · "+f.tipo.value,qtd:parseInt(f.qtd.value,10)||1,obs:f.msg.value.trim(),extra:ex.join(" · "),foto:foto||false});
+    if(window.SBK)SBK.track("generate_lead",{form_name:"sob_medida",lead_type:f.tipo.value,com_foto:!!foto});
+    ok.textContent="Peça adicionada ao seu pedido.";
+    f.reset();setFoto(null);
+    setTimeout(function(){SBKCart.open()},250);
   });
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="assets/cart.js" defer></script>
+<script src="assets/ui.js" defer></script>
+<script src="assets/fx.js" defer></script>
 </body>
 </html>
