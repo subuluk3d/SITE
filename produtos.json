@@ -127,6 +127,123 @@
    "destaque": true,
    "criado": "2026-12-15",
    "preco": 29.9
+  },
+  {
+   "ref": "SUB-002",
+   "nome": "Organizador de Mesa com 5 Compartimentos para Canetas, Post-it e Clips",
+   "nicho": "escritorio",
+   "sub": "",
+   "subtitulo": "Canetas atrás, o essencial na frente. Sua mesa organizada em um produto só.",
+   "resumo": "Organizador de mesa em preto fosco com 5 compartimentos: 3 altos atrás para canetas e marcadores e 2 baixos na frente, com recorte de acesso fácil, para post-it, clips e pequenos itens. Textura em losangos na lateral e assinatura SUBULUK em relevo.",
+   "descricao": "Caneta perdida, post-it espalhado, clips sumindo na gaveta. Se a sua mesa vive assim, o problema não é falta de espaço, é falta de um lugar certo para cada coisa.\n\nO Organizador de Mesa SUB002 resolve com um desenho simples e direto: atrás, 3 compartimentos altos mantêm canetas, lápis e marcadores em pé e separados. Na frente, 2 compartimentos baixos guardam post-it, clips, borracha e o que você pega toda hora, com um recorte frontal que facilita tirar e colocar sem esforço.\n\nO acabamento preto fosco combina com home office, setup gamer e mesa de estudos. Na lateral, a textura em losangos em relevo dá o detalhe próprio do produto, e na frente vai a assinatura SUBULUK em relevo, discreta.\n\nCompacto no tamanho, grande na organização: 18 cm de largura por 16 cm de profundidade, só 180 g.",
+   "beneficios": [
+    [
+     "5 compartimentos",
+     "canetas, post-it e clips separados, cada um no seu lugar."
+    ],
+    [
+     "Compartimentos altos atrás",
+     "para canetas, lápis e marcadores em pé."
+    ],
+    [
+     "Frente baixa com recorte",
+     "acesso fácil ao que você usa toda hora."
+    ],
+    [
+     "Textura lateral em relevo",
+     "detalhe em losangos, design próprio SUBULUK."
+    ],
+    [
+     "Preto fosco minimalista",
+     "combina com home office, setup e mesa de estudos."
+    ]
+   ],
+   "dimensoes": "10 cm de altura · base de 18 x 16 cm",
+   "cores": [
+    "Preto fosco"
+   ],
+   "specs": [
+    [
+     "Altura",
+     "10 cm"
+    ],
+    [
+     "Largura",
+     "18 cm"
+    ],
+    [
+     "Profundidade",
+     "16 cm"
+    ],
+    [
+     "Peso",
+     "180 g"
+    ],
+    [
+     "Material",
+     "PETG"
+    ],
+    [
+     "Cor",
+     "Preto fosco"
+    ],
+    [
+     "Compartimentos",
+     "5 (3 altos atrás + 2 baixos na frente)"
+    ],
+    [
+     "Na embalagem",
+     "1 organizador de mesa SUB002 SUBULUK 3D (canetas e acessórios não inclusos)"
+    ]
+   ],
+   "faq": [
+    [
+     "O que cabe nos compartimentos de trás?",
+     "Canetas, lápis, marcadores e itens altos do dia a dia, separados em 3 divisões."
+    ],
+    [
+     "E na frente?",
+     "Post-it, clips, borracha e pequenos acessórios. O recorte frontal facilita pegar sem virar o organizador."
+    ],
+    [
+     "Ele ocupa muito espaço?",
+     "Não. São 18 x 16 cm de base e 180 g, feito para caber em mesa de home office ou estudos sem dominar o espaço."
+    ],
+    [
+     "As canetas vêm junto?",
+     "Não. O produto é somente o organizador. Os itens das fotos são ilustrativos."
+    ]
+   ],
+   "fotos": [
+    "fotos/produtos/organizador-mesa-5-compartimentos-01-principal.webp",
+    "fotos/produtos/organizador-mesa-5-compartimentos-02-lifestyle.webp",
+    "fotos/produtos/organizador-mesa-5-compartimentos-03-beneficios.webp",
+    "fotos/produtos/organizador-mesa-5-compartimentos-04-detalhe.webp",
+    "fotos/produtos/organizador-mesa-5-compartimentos-05-medidas.webp"
+   ],
+   "fotosAlt": [
+    "Organizador de mesa preto fosco com 5 compartimentos, fundo branco",
+    "Organizador de mesa SUBULUK em home office com canetas, post-it e clips",
+    "Benefícios do organizador de mesa: 5 compartimentos, compartimentos altos, frente baixa com recorte e textura lateral",
+    "Detalhe macro da textura em losangos e do logo SUBULUK em relevo",
+    "Medidas do organizador de mesa: 10 cm de altura, 18 cm de largura e 16 cm de profundidade"
+   ],
+   "seo": {
+    "slug": "organizador-mesa-5-compartimentos-sub002",
+    "titulo": "Organizador de Mesa com 5 Compartimentos Preto Fosco | SUBULUK 3D",
+    "descricao": "Organizador de mesa preto fosco com 5 compartimentos para canetas, post-it e clips. 18 x 16 cm, 180 g, por R$ 49,90. Organize seu home office.",
+    "palavras": [
+     "organizador de mesa",
+     "porta canetas",
+     "organizador home office",
+     "porta post-it",
+     "organizador de escritório"
+    ]
+   },
+   "personalizavel": false,
+   "destaque": false,
+   "criado": "2026-12-15",
+   "preco": 49.9
   }
  ]
 }
