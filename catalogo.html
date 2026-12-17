@@ -194,6 +194,13 @@ main{padding:22px 0 80px;min-height:60vh;outline:none}
 .gal{padding:14px;display:flex;flex-direction:column;gap:10px}
 .gal .main{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#1a1d1a}
 .gal .main img{width:100%;height:100%;object-fit:cover}
+/* zoom na foto principal: só com mouse (no toque fica a foto normal) */
+@media (hover:hover) and (pointer:fine){
+.gal .main{cursor:zoom-in}
+.gal .main img{transition:transform .25s ease-out;will-change:transform}
+.gal .main.zoom img{transform:scale(2.2);transition:transform .12s ease-out}
+}
+@media (prefers-reduced-motion:reduce){.gal .main img{transition:none}}
 .thumbs{display:flex;gap:8px}
 .thumbs button{width:72px;height:72px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;opacity:.6}
 .thumbs button[aria-current="true"]{border-color:var(--lime);opacity:1}
@@ -576,6 +583,11 @@ function openProduct(ref){
   document.title=(p.seo&&p.seo.titulo)||p.nome+" | Subuluk 3D";
   var md=document.querySelector('meta[name="description"]');if(md){if(!md.dataset.orig)md.dataset.orig=md.content;md.content=(p.seo&&p.seo.descricao)||p.resumo||md.dataset.orig}
   $$("[data-img]",pm).forEach(function(b){b.onclick=function(){var im=$("#pmImg");im.src=b.getAttribute("data-img");im.alt=b.getAttribute("data-alt")||p.nome;$$("[data-img]",pm).forEach(function(x){x.setAttribute("aria-current",x===b)})}});
+  /* zoom: a foto amplia 2,2x e segue o mouse; ao sair, volta ao normal */
+  (function(){var box=$(".gal .main",pm);if(!box||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+    box.onmousemove=function(e){var im=$("#pmImg",box);if(!im)return;var r=box.getBoundingClientRect();
+      im.style.transformOrigin=((e.clientX-r.left)/r.width*100).toFixed(1)+"% "+((e.clientY-r.top)/r.height*100).toFixed(1)+"%";box.classList.add("zoom")};
+    box.onmouseleave=function(){box.classList.remove("zoom")}})();
   (function(){var inp=$("#pq",pm),add=$("#pAdd",pm),tot=$("#qt",pm),dn=$('[data-qd="-1"]',pm),base=JSON.parse(add.getAttribute("data-cart-add"));
     function set(v){v=Math.max(1,Math.min(999,parseInt(v,10)||1));inp.value=v;dn.disabled=v<2;base.qtd=v;add.setAttribute("data-cart-add",JSON.stringify(base));
       if(tot)tot.innerHTML=v>1?'<small>Total</small> '+E((p.precoAPartir?"a partir de ":"")+(Number(p.preco)*v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})):"";}
