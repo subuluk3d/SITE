@@ -244,6 +244,123 @@
    "destaque": false,
    "criado": "2026-12-15",
    "preco": 49.9
+  },
+  {
+   "ref": "SUB-003",
+   "nome": "Suporte de Celular para Mesa em A com Apoio Frontal",
+   "nicho": "escritorio",
+   "sub": "",
+   "subtitulo": "Celular em pé, tela à vista. Compacto para qualquer canto da mesa.",
+   "resumo": "Suporte de celular em preto fosco com design em A, apoio frontal integrado e recortes hexagonais. Deixa o celular em pé e inclinado para ler mensagens, assistir vídeos e fazer chamadas de vídeo. Assinatura SUBULUK gravada na traseira.",
+   "descricao": "Celular deitado na mesa é notificação perdida, pescoço torto e tela sempre fora de alcance.\n\nO Suporte de Celular SUBULUK 3D deixa o aparelho em pé, num ângulo confortável para ler, assistir e fazer chamadas de vídeo sem segurar na mão. O design em A apoia firme na mesa, e o apoio frontal integrado segura a parte de baixo do celular para ele não escorregar.\n\nOs recortes hexagonais deixam a peça leve e com cara de design, e na traseira vai a assinatura SUBULUK gravada. Pequeno, preto fosco e com só 30 g, combina com home office, mesa de estudos e criado-mudo.",
+   "beneficios": [
+    [
+     "Design em A",
+     "base firme na mesa e celular inclinado num ângulo confortável."
+    ],
+    [
+     "Apoio frontal integrado",
+     "segura a parte de baixo do celular para ele não escorregar."
+    ],
+    [
+     "Recortes hexagonais",
+     "peça leve, com visual de design."
+    ],
+    [
+     "Compacto",
+     "6 cm de largura e só 30 g, cabe em qualquer canto da mesa."
+    ],
+    [
+     "Assinatura SUBULUK gravada",
+     "detalhe discreto na traseira, em preto fosco."
+    ]
+   ],
+   "dimensoes": "7 cm de altura · base de 6 x 10 cm",
+   "cores": [
+    "Preto fosco"
+   ],
+   "specs": [
+    [
+     "Altura",
+     "7 cm"
+    ],
+    [
+     "Largura",
+     "6 cm"
+    ],
+    [
+     "Profundidade",
+     "10 cm"
+    ],
+    [
+     "Peso",
+     "30 g"
+    ],
+    [
+     "Material",
+     "PETG"
+    ],
+    [
+     "Cor",
+     "Preto fosco"
+    ],
+    [
+     "Apoio frontal",
+     "canaleta de cerca de 1,2 cm para a base do celular"
+    ],
+    [
+     "Na embalagem",
+     "1 suporte de celular SUBULUK 3D (celular não incluso)"
+    ]
+   ],
+   "faq": [
+    [
+     "Serve para qualquer celular?",
+     "Serve para a maioria dos smartphones. A canaleta do apoio frontal tem cerca de 1,2 cm, o que comporta a maioria dos celulares, inclusive com capinha fina."
+    ],
+    [
+     "Ele é estável?",
+     "Sim. A base em A apoia dos dois lados, e a peça é feita para ficar firme na mesa com o celular em pé."
+    ],
+    [
+     "Como limpo?",
+     "Pano seco ou levemente úmido. Evite produtos abrasivos para manter o acabamento fosco."
+    ],
+    [
+     "O celular vem junto?",
+     "Não. O produto é somente o suporte. O celular das fotos é ilustrativo."
+    ]
+   ],
+   "fotos": [
+    "fotos/produtos/suporte-celular-mesa-01-principal.webp",
+    "fotos/produtos/suporte-celular-mesa-02-lifestyle.webp",
+    "fotos/produtos/suporte-celular-mesa-03-beneficios.webp",
+    "fotos/produtos/suporte-celular-mesa-04-detalhe-logo.webp",
+    "fotos/produtos/suporte-celular-mesa-05-medidas.webp"
+   ],
+   "fotosAlt": [
+    "Suporte de celular para mesa em A preto fosco com recortes hexagonais, fundo branco",
+    "Suporte de celular SUBULUK em mesa de home office segurando um smartphone",
+    "Benefícios do suporte de celular: design em A, apoio frontal integrado e assinatura SUBULUK gravada",
+    "Detalhe da traseira do suporte de celular com o logo SUBULUK gravado",
+    "Vista frontal do suporte de celular com medidas de largura e altura"
+   ],
+   "seo": {
+    "slug": "suporte-celular-mesa-design-a-sub003",
+    "titulo": "Suporte de Celular para Mesa em A Preto Fosco | SUBULUK 3D",
+    "descricao": "Suporte de celular para mesa em preto fosco, design em A com apoio frontal. Compacto, 6 cm de largura e 30 g, por R$ 19,90. Celular em pé e à vista.",
+    "palavras": [
+     "suporte de celular",
+     "suporte celular mesa",
+     "porta celular",
+     "suporte celular home office",
+     "apoio de celular"
+    ]
+   },
+   "personalizavel": false,
+   "destaque": false,
+   "criado": "2026-12-17",
+   "preco": 19.9
   }
  ]
 }
